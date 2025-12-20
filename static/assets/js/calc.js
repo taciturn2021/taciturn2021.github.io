@@ -96,30 +96,36 @@ function calcMarks() {
     let assignLost = 0, quizLost = 0, midTermLost = 0, finalTermLost = 0;
     let labAssignLost = 0, labMidLost = 0;
 
+    // Helper function: only calculate if both obtained and total are non-zero
+    function calculateLoss(obtained, total, weight) {
+        if (total === 0 || (obtained === 0 && total === 0)) return 0;
+        return ((100 - ((obtained / total) * 100)) / 100) * weight;
+    }
+
     switch(currentCreditHours) {
         case '1':
-            assignLost = ((100 - ((assignmentObtained / assignmentTotal) * 100)) / 100) * 10;
-            quizLost = ((100 - ((quizObtained / quizTotalVal) * 100)) / 100) * 15;
-            midTermLost = ((100 - ((midTermObtained / midTermTotalVal) * 100)) / 100) * 25;
-            finalTermLost = ((100 - ((finalObtained / finalTotalVal) * 100)) / 100) * 50;
+            assignLost = calculateLoss(assignmentObtained, assignmentTotal, 10);
+            quizLost = calculateLoss(quizObtained, quizTotalVal, 15);
+            midTermLost = calculateLoss(midTermObtained, midTermTotalVal, 25);
+            finalTermLost = calculateLoss(finalObtained, finalTotalVal, 50);
             break;
 
         case '2':
-            assignLost = ((100 - ((assignmentObtained / assignmentTotal) * 100)) / 100) * 10 * 0.666666;
-            quizLost = ((100 - ((quizObtained / quizTotalVal) * 100)) / 100) * 15 * 0.666666;
-            midTermLost = ((100 - ((midTermObtained / midTermTotalVal) * 100)) / 100) * 25 * 0.666666;
-            finalTermLost = ((100 - ((finalObtained / finalTotalVal) * 100)) / 100) * 50 * 0.666666;
-            labAssignLost = ((100 - ((labAssignmentObtained / labAssignmentTotal) * 100)) / 100) * 25 * 0.333333;
-            labMidLost = ((100 - ((labMidTermObtained / labMidTermTotal) * 100)) / 100) * 25 * 0.333333;
+            assignLost = calculateLoss(assignmentObtained, assignmentTotal, 10 * 0.666666);
+            quizLost = calculateLoss(quizObtained, quizTotalVal, 15 * 0.666666);
+            midTermLost = calculateLoss(midTermObtained, midTermTotalVal, 25 * 0.666666);
+            finalTermLost = calculateLoss(finalObtained, finalTotalVal, 50 * 0.666666);
+            labAssignLost = calculateLoss(labAssignmentObtained, labAssignmentTotal, 25 * 0.333333);
+            labMidLost = calculateLoss(labMidTermObtained, labMidTermTotal, 25 * 0.333333);
             break;
 
         case '3':
-            assignLost = ((100 - ((assignmentObtained / assignmentTotal) * 100)) / 100) * 10 * 0.75;
-            quizLost = ((100 - ((quizObtained / quizTotalVal) * 100)) / 100) * 15 * 0.75;
-            midTermLost = ((100 - ((midTermObtained / midTermTotalVal) * 100)) / 100) * 25 * 0.75;
-            finalTermLost = ((100 - ((finalObtained / finalTotalVal) * 100)) / 100) * 50 * 0.75;
-            labAssignLost = ((100 - ((labAssignmentObtained / labAssignmentTotal) * 100)) / 100) * 25 * 0.25;
-            labMidLost = ((100 - ((labMidTermObtained / labMidTermTotal) * 100)) / 100) * 25 * 0.25;
+            assignLost = calculateLoss(assignmentObtained, assignmentTotal, 10 * 0.75);
+            quizLost = calculateLoss(quizObtained, quizTotalVal, 15 * 0.75);
+            midTermLost = calculateLoss(midTermObtained, midTermTotalVal, 25 * 0.75);
+            finalTermLost = calculateLoss(finalObtained, finalTotalVal, 50 * 0.75);
+            labAssignLost = calculateLoss(labAssignmentObtained, labAssignmentTotal, 25 * 0.25);
+            labMidLost = calculateLoss(labMidTermObtained, labMidTermTotal, 25 * 0.25);
             break;
     }
 
@@ -131,18 +137,16 @@ function calcMarks() {
 function evaluateExpression(value) {
     if (!value || value.trim() === '') return 0;
     
-    // If it's already a simple number, return it
-    const asNumber = parseFloat(value);
-    if (!isNaN(asNumber) && value.trim() === asNumber.toString()) {
-        return asNumber;
-    }
-    
     // Clean the expression: allow only digits, operators, parentheses, decimal points, and spaces
     const clean = value.replace(/[^\d+\-*/().\s]/g, '');
     
+    if (!clean) return 0;
+    
     try {
         const result = Function(`"use strict"; return (${clean})`)();
-        return isNaN(result) ? 0 : result;
+        // Handle NaN, Infinity, or any invalid result
+        if (isNaN(result) || !isFinite(result)) return 0;
+        return result;
     } catch {
         return 0;
     }
