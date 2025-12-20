@@ -128,8 +128,28 @@ function calcMarks() {
 }
 
 // Utility
+function evaluateExpression(value) {
+    if (!value || value.trim() === '') return 0;
+    
+    // If it's already a simple number, return it
+    const asNumber = parseFloat(value);
+    if (!isNaN(asNumber) && value.trim() === asNumber.toString()) {
+        return asNumber;
+    }
+    
+    // Clean the expression: allow only digits, operators, parentheses, decimal points, and spaces
+    const clean = value.replace(/[^\d+\-*/().\s]/g, '');
+    
+    try {
+        const result = Function(`"use strict"; return (${clean})`)();
+        return isNaN(result) ? 0 : result;
+    } catch {
+        return 0;
+    }
+}
+
 function parseOrZero(value) {
-    return parseFloat(value) || 2;
+    return evaluateExpression(value);
 }
 
 function clearFields() {
@@ -150,7 +170,20 @@ document.getElementById('clear').addEventListener('click', () => {
 
 document.querySelectorAll('input').forEach(input => {
     input.addEventListener('input', function() {
-        const value = parseFloat(this.value);
-        this.classList.toggle('input-error', value < 0 || isNaN(value));
+        const val = evaluateExpression(this.value);
+        this.classList.toggle('input-error', isNaN(val) || val < 0);
+    });
+    
+    // Replace expression with evaluated result when field loses focus
+    input.addEventListener('blur', function() {
+        if (this.value && this.value.trim() !== '') {
+            const evaluated = evaluateExpression(this.value);
+            if (!isNaN(evaluated) && evaluated >= 0) {
+                // Only replace if the value contains operators
+                if (/[+\-*/]/.test(this.value)) {
+                    this.value = evaluated.toString();
+                }
+            }
+        }
     });
 });
