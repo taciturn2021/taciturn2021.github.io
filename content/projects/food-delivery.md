@@ -11,7 +11,7 @@ links:
   - icon: youtube
     name: Demo
     url: "https://www.youtube.com/watch?v=Ieu_6uhlZhc"
-weight: 10
+weight: 20
 featured: true
 ---
 

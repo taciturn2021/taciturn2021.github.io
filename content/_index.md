@@ -10,9 +10,9 @@ title: "Home"
   <div>
     <h4>Current Focus</h4>
     <ul>
-      <li>Advanced Backend Development in TypeScript</li>
-      <li>Microservices Architecture</li>
-      <li>Distributed Computing</li>
+      <li>System Design (scalability, reliability, distributed systems)</li>
+      <li>Design Patterns & Software Architecture</li>
+      <li>Advanced Programming (performance, concurrency, testing)</li>
     </ul>
   </div>
   <div>

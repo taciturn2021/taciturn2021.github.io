@@ -11,7 +11,7 @@ links:
   - icon: external
     name: Demonstration
     url: "https://www.linkedin.com/posts/taciturn2021_dsa-c-socialmediabackend-activity-7289246728879296512-kDHX"
-weight: 50
+weight: 60
 ---
 
 DSA project implementing user and post management.

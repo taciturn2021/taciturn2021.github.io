@@ -8,7 +8,7 @@ links:
   - icon: github
     name: Repository
     url: "https://github.com/taciturn2021/School-Management-System"
-weight: 40
+weight: 50
 ---
 
 Comprehensive system for managing student and staff data.

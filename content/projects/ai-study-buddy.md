@@ -11,7 +11,7 @@ links:
   - icon: youtube
     name: Demo
     url: "https://www.youtube.com/watch?v=9iTUzofEFoE"
-weight: 20
+weight: 30
 ---
 
 AI Study Buddy is a web application designed to enhance your learning experience by leveraging the power of AI. Upload your study materials, and let the AI help you generate flashcards, create quizzes, and answer your questions about the content.
