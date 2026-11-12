@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Abdullah</title>
+<meta name="description" content="Backend and DevOps engineer. Computer Science at COMSATS University Islamabad.">
+<link rel="canonical" href="https://taciturn2021.github.io/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="Muhammad Abdullah">
+<meta property="og:description" content="Backend and DevOps engineer. Computer Science at COMSATS University Islamabad.">
+<meta property="og:url" content="https://taciturn2021.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141414">
+<script>
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #141414;
+    --fg: #e6e6e3;
+    --muted: #9a9a96;
+    --rule: #2a2a2a;
+    --link: #e6e6e3;
+    --accent: #7fbf9a;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fdfdfc;
+    --fg: #1c1c1c;
+    --muted: #6b6b6b;
+    --rule: #e4e4e1;
+    --link: #1c1c1c;
+    --accent: #2f6f4f;
+  }
+
+  /* Theme toggle */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .toggle {
+    flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: var(--muted); cursor: pointer;
+    display: grid; place-items: center;
+    transition: color .2s, background-color .2s, transform .15s cubic-bezier(.3,.7,.4,1.5);
+  }
+  .toggle:hover { color: var(--fg); background: var(--rule); }
+  .toggle:active { transform: scale(.85); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toggle svg { width: 20px; height: 20px; overflow: visible; }
+  .toggle svg * { transform-box: fill-box; transform-origin: center; }
+  .toggle .core, .toggle .cut, .toggle .rays {
+    transition: transform .5s cubic-bezier(.5,1.6,.4,1), opacity .3s;
+  }
+  /* dark: moon */
+  .toggle .core { transform: scale(1); }
+  .toggle .cut { transform: translate(0, 0); }
+  .toggle .rays { opacity: 0; transform: rotate(-60deg) scale(.4); }
+  /* light: sun */
+  [data-theme="light"] .toggle .core { transform: scale(.55); }
+  [data-theme="light"] .toggle .cut { transform: translate(9px, -9px); }
+  [data-theme="light"] .toggle .rays { opacity: 1; transform: rotate(0) scale(1); }
+
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  @media (prefers-reduced-motion: reduce) {
+    .toggle, .toggle .core, .toggle .cut, .toggle .rays { transition: none; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 72px 20px 48px;
+  }
+  a { color: var(--link); text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px; }
+  h2 {
+    font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 48px 0 16px;
+  }
+  h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+  p { margin: 0 0 12px; }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  li { margin-bottom: 6px; }
+  .tagline { color: var(--muted); margin: 0 0 16px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .item { margin-bottom: 28px; }
+  .item:last-child { margin-bottom: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .stack { font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); margin: 2px 0 8px; }
+  .quote { border-left: 2px solid var(--accent); padding-left: 12px; color: var(--muted); font-style: italic; margin: 8px 0 12px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 480px) {
+    main { padding-top: 48px; padding-left: 16px; padding-right: 16px; }
+    dl { grid-template-columns: 1fr; gap: 0; }
+    dd { margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="top">
+      <h1>Muhammad Abdullah</h1>
+      <button class="toggle" id="theme" type="button" aria-label="Switch to light mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moon">
+            <rect x="-6" y="-6" width="36" height="36" fill="#fff"/>
+            <circle class="cut" cx="17" cy="7" r="7" fill="#000"/>
+          </mask>
+          <g mask="url(#moon)"><circle class="core" cx="12" cy="12" r="9" fill="currentColor"/></g>
+          <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/>
+            <line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/>
+            <line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/>
+            <line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <p class="tagline">Backend &amp; DevOps engineer · Islamabad, Pakistan</p>
+    <nav class="links">
+      <a href="mailto:taciturn2021@gmail.com">Email</a>
+      <a href="https://github.com/taciturn2021">GitHub</a>
+      <a href="https://www.linkedin.com/in/muhammad-abdullah-17810a288/">LinkedIn</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>I'm in my final year of Computer Science at COMSATS University Islamabad. Most of what I build is backend: APIs, job queues, databases. I deploy my own projects on a VPS I manage, so when something breaks, I'm the one who fixes it.</p>
+    <p>I learned to build all of this by hand and still can. I also use agents like Claude Code to get it done many times faster. I set the design, the agent writes the first pass, and I read every diff and run the tests before anything merges.</p>
+    <p>I'm looking for backend and DevOps roles.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="row">
+        <h3>Zong (China Mobile)</h3>
+        <span class="meta">Jun – Aug 2026</span>
+      </div>
+      <div class="meta">Software Engineering Intern, Digital Intelligence</div>
+      <ul>
+        <li>Built bulk product upload for the MyZongApp admin portal in ASP.NET and Oracle. It's a two-pass, transactional import: every row is validated before anything is written, so bad input never leaves a partial commit. Promotion rollouts went from hours to seconds.</li>
+        <li>Set up an air-gapped GitLab CI/CD runner with SonarQube quality gates and Trivy scans that block merges on critical issues.</li>
+        <li>Helped deploy containerized services to Kubernetes through ArgoCD across staging and production.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hackathon</h2>
+    <div class="item">
+      <div class="row">
+        <h3><a href="https://github.com/taciturn2021/hackathon-roshan">Roshan Rozgar</a></h3>
+        <span class="meta">Nov 2026</span>
+      </div>
+      <div class="meta">Runner-up, CUI Tech Fest AI Web Forge</div>
+      <p class="quote">"Best engineering in the tournament."</p>
+      <div class="stack">Go · PostgreSQL · Redis · asynq · Docker Compose</div>
+      <p>A local marketplace that connects households with nearby trade workers, with Urdu voice input. I built the Go backend: job queues, rate limiting, and a booking flow with a race test showing that two simultaneous accepts can't double-book a worker. Every AI step (Urdu speech-to-text, extraction, text-to-speech) goes through one gateway module, and each step has a fallback model.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="item">
+      <h3><a href="https://github.com/taciturn2021/dispatch">Dispatch</a></h3>
+      <div class="stack">TypeScript · Bun · Redis · Docker</div>
+      <p>A notification service for email and Discord. Redis Pub/Sub handles real-time delivery, and per-channel queues with exponential backoff and a dead-letter queue handle reliability. Content-hash deduplication stops repeat sends within a cooldown window. It runs self-hosted on a VPS with Docker and Coolify.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://github.com/taciturn2021/food-delivery-webapp">Order Management SaaS</a></h3>
+      <div class="stack">Node.js · Express · PostgreSQL · React</div>
+      <p>A multi-tenant ordering platform with full order lifecycles and JWT-based role access for admins, managers and customers, plus a React Native app for delivery staff.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://github.com/taciturn2021/AIStudyBuddy">AI Study Buddy</a></h3>
+      <div class="stack">Express · MongoDB · React · Gemini API</div>
+      <p>Turns uploaded documents into flashcards, quizzes and Q&amp;A. Users bring their own Gemini key, so the server carries no model cost.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>TypeScript, Go, C#, Java, Python, SQL</dd>
+      <dt>Backend</dt><dd>Node.js, Bun, Express, ASP.NET, FastAPI</dd>
+      <dt>Data</dt><dd>PostgreSQL, Oracle, Redis, MongoDB</dd>
+      <dt>Infra</dt><dd>Docker, Kubernetes, ArgoCD, GitLab CI/CD, SonarQube, Trivy, NGINX, Coolify</dd>
+      <dt>AI tooling</dt><dd>Claude Code, Codex, LLM APIs through Vercel AI Gateway</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row">
+      <h3>BS Computer Science, COMSATS University Islamabad</h3>
+      <span class="meta">2023 – 2027</span>
+    </div>
+    <div class="meta">CGPA 3.93 / 4.00</div>
+  </section>
+
+  <footer>
+    One HTML file. <a href="https://github.com/taciturn2021/taciturn2021.github.io">Source</a>.
+  </footer>
+</main>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("theme");
+    var meta = document.querySelector('meta[name="theme-color"]');
+
+    function sync() {
+      var dark = root.dataset.theme !== "light";
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      meta.setAttribute("content", dark ? "#141414" : "#fdfdfc");
+    }
+    sync();
+
+    btn.addEventListener("click", function () {
+      var next = root.dataset.theme === "light" ? "dark" : "light";
+      function apply() {
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        sync();
+      }
+
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduce) { apply(); return; }
+
+      // Circular reveal growing out of the button.
+      var r = btn.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(apply).ready.then(function () {
+        root.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
+          { duration: 650, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      });
+    });
+  })();
+</script>
+</body>
+</html>
